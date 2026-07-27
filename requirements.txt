@@ -2,3 +2,5 @@ numpy
 pandas
 psycopg2-binary
 sqlalchemy
+catboost
+scikit-learn

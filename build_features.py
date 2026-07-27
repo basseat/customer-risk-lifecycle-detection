@@ -72,13 +72,38 @@ jurisdiction_stats = transactions.groupby("account_id")["counterparty_country"].
     high_risk_country_share=lambda x: x.isin(HIGH_RISK_COUNTRIES).mean()
 ).reset_index()
 
+# --- Categorical aggregates: dominant counterparty country and channel per account ---
+# Kept as raw strings for CatBoost's native categorical handling. RF/IsoForest
+# ignore these; CatBoost consumes them directly via cat_features=.
+cp_country_mode = (
+    transactions.groupby("account_id")["counterparty_country"]
+    .agg(lambda s: s.mode().iat[0] if not s.mode().empty else "unknown")
+    .rename("top_counterparty_country")
+)
+cp_country_nunique = (
+    transactions.groupby("account_id")["counterparty_country"]
+    .nunique()
+    .rename("n_unique_counterparty_countries")
+)
+channel_mode = (
+    transactions.groupby("account_id")["channel"]
+    .agg(lambda s: s.mode().iat[0] if not s.mode().empty else "unknown")
+    .rename("top_channel")
+)
+
 # --- Assemble feature table ---
-features = accounts[["account_id", "initial_risk_category", "kyc_documentation_completeness"]].copy()
+features = accounts[[
+    "account_id", "initial_risk_category", "onboarding_channel",
+    "kyc_documentation_completeness",
+]].copy()
 features = features.merge(velocity_df, on="account_id", how="left")
 features = features.merge(pass_through_df, on="account_id", how="left")
 features = features.merge(counterparty_link_count, on="account_id", how="left")
 features = features.merge(device_link_df, on="account_id", how="left")
 features = features.merge(jurisdiction_stats, on="account_id", how="left")
+features = features.merge(cp_country_mode, on="account_id", how="left")
+features = features.merge(cp_country_nunique, on="account_id", how="left")
+features = features.merge(channel_mode, on="account_id", how="left")
 
 features["max_7d_inflow_count"] = features["max_7d_inflow_count"].fillna(0)
 features["avg_7d_inflow_amount"] = features["avg_7d_inflow_amount"].fillna(0)
@@ -89,6 +114,9 @@ features["fast_pairs"] = features["fast_pairs"].fillna(0)
 features["counterparty_link_count"] = features["counterparty_link_count"].fillna(0)
 features["device_link_count"] = features["device_link_count"].fillna(0)
 features["high_risk_country_share"] = features["high_risk_country_share"].fillna(0)
+features["n_unique_counterparty_countries"] = features["n_unique_counterparty_countries"].fillna(0).astype(int)
+features["top_counterparty_country"] = features["top_counterparty_country"].fillna("unknown")
+features["top_channel"] = features["top_channel"].fillna("unknown")
 features["is_lower_risk"] = (features["initial_risk_category"] == "lower_risk_sdd").astype(int)
 
 features["label"] = features["account_id"].isin(cluster_ids).astype(int)

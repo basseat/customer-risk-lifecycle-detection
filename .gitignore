@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# CatBoost training telemetry
+catboost_info/
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Do NOT ignore artifacts/ — the model binary is a real deliverable
+# and needs to be reproducible from the repo.

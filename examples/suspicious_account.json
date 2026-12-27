@@ -1,0 +1,16 @@
+{
+  "account_id": "A99999",
+  "max_7d_inflow_count": 15.0,
+  "avg_7d_inflow_amount": 9500.0,
+  "total_inflows": 45,
+  "total_inflow_amount": 380000.0,
+  "avg_hours_to_outflow": 0.5,
+  "fast_pairs": 12,
+  "counterparty_link_count": 8,
+  "device_link_count": 3,
+  "is_lower_risk": 1,
+  "kyc_documentation_completeness": 0.4,
+  "initial_risk_category": "lower_risk_sdd",
+  "onboarding_channel": "app",
+  "top_channel": "transfer"
+}

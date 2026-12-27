@@ -55,6 +55,16 @@ The takeaway: rules-based detection is excellent at known patterns and blind to 
 
 A false-positive analysis (`false_positive_analysis.py`) found the gap between true positives and the next-highest-ranked accounts is large on this synthetic dataset, an honest limitation: synthetic data this clean validates that detection logic *works*, but can't validate how any method behaves at a genuinely ambiguous decision boundary, which only real historical alert data with real investigator dispositions can do. Feature importance analysis is still useful regardless: device and pass-through-speed signals dominate over raw transaction volume.
 
+## Serving the model
+
+The CatBoost model chosen in [`BENCHMARK.md`](./BENCHMARK.md) is also available as a FastAPI service in `serving/`: single and batch scoring, SHAP reason codes on every prediction, strict input validation, JSON logs with request IDs, model versioning, 15 API tests and a Dockerfile. Design choices, latency and how to run it are in [`SERVING.md`](./SERVING.md).
+
+```bash
+make install
+make test
+make serve    # http://localhost:8000/docs
+```
+
 ## Interactive dashboard
 
 Published to Tableau Public: [Rules-Based vs. ML Detection: Recall Comparison](https://public.tableau.com/app/profile/abdulbasit.ayoade/viz/CustomerRiskLifecycle/RecallComparison)

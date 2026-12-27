@@ -1,0 +1,14 @@
+services:
+  crl-scoring:
+    build: .
+    container_name: crl-scoring
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=INFO
+    # Mount artifacts as a volume so a retrain doesn't require rebuilding
+    # the image. In production this would be an object-store fetch on
+    # startup, not a bind mount.
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    restart: unless-stopped

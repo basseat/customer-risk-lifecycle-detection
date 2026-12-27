@@ -1,0 +1,75 @@
+{
+  "model_version": "catboost-crl-20260727-165707",
+  "trained_at": "2026-07-27T16:57:07.473534+00:00",
+  "model_hash_sha256_16": "4be3bb9ace5c754e",
+  "algorithm": "CatBoostClassifier",
+  "hyperparameters": {
+    "iterations": 50,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "verbose": false
+  },
+  "features": {
+    "numeric": [
+      "max_7d_inflow_count",
+      "avg_7d_inflow_amount",
+      "total_inflows",
+      "total_inflow_amount",
+      "avg_hours_to_outflow",
+      "fast_pairs",
+      "counterparty_link_count",
+      "device_link_count",
+      "is_lower_risk",
+      "kyc_documentation_completeness"
+    ],
+    "categorical": [
+      "initial_risk_category",
+      "onboarding_channel",
+      "top_channel"
+    ],
+    "order": [
+      "max_7d_inflow_count",
+      "avg_7d_inflow_amount",
+      "total_inflows",
+      "total_inflow_amount",
+      "avg_hours_to_outflow",
+      "fast_pairs",
+      "counterparty_link_count",
+      "device_link_count",
+      "is_lower_risk",
+      "kyc_documentation_completeness",
+      "initial_risk_category",
+      "onboarding_channel",
+      "top_channel"
+    ]
+  },
+  "training_data": {
+    "n_rows": 5000,
+    "n_positive": 33,
+    "prevalence": 0.0066
+  },
+  "thresholds": {
+    "high": 0.14151075311921077,
+    "medium": 0.07720481994027387
+  },
+  "oof_metrics": {
+    "pr_auc": 1.0
+  },
+  "reason_code_mapping": {
+    "max_7d_inflow_count": "High inflow velocity",
+    "avg_7d_inflow_amount": "Elevated average inflow amount",
+    "total_inflows": "High total inflow count",
+    "total_inflow_amount": "High total inflow volume",
+    "avg_hours_to_outflow": "Fast pass-through timing",
+    "fast_pairs": "Many rapid in/out pairs",
+    "counterparty_link_count": "Shared counterparty network",
+    "device_link_count": "Shared device network",
+    "is_lower_risk": "Simplified due diligence account",
+    "kyc_documentation_completeness": "KYC documentation gaps",
+    "initial_risk_category": "Initial CDD risk category",
+    "onboarding_channel": "Onboarding channel signal",
+    "top_channel": "Dominant transaction channel"
+  }
+}

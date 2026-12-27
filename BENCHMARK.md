@@ -35,7 +35,7 @@ Three things were added after the first pass, each to close a fair-comparison ga
 1. Part of sklearn's overhead is Python-wrapper cost on `.predict_proba` — a serialized RF via ONNX or Treelite would close some of it. But that's exactly the point: CatBoost gives you production-grade inference performance *out of the box*, without needing a separate serving path.
 2. Training is now also faster for CatBoost (0.95 s vs 2.4 s for RF+cats). That was a CatBoost disadvantage in the first pass; the iterations sweep flipped it.
 
-For an AFC pipeline that has to score every transaction in-line (N26's real system runs at ~75k events/min per Stephania's public profile), a p99 of 1.1 ms vs 22 ms is not a rounding error. It's the difference between a model you can serve inline and a model you have to batch.
+For a pipeline that has to score every transaction in-line, a p99 of 1.1 ms vs 22 ms is not a rounding error. It's the difference between a model you can serve inline and a model you have to batch.
 
 **Isolation Forest still earns its place** — as the label-free safety net for novel typologies nobody has confirmed yet. It's not the model to serve as the primary detector, but it's the model to run alongside as a discovery layer.
 
